@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Genshin Impact — Kelebihan Karakter</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg1: #0b1220; /* deep night */
+      --bg2: #142233; /* slightly lighter */
+      --card: rgba(255,255,255,0.06);
+      --accent: linear-gradient(90deg,#8be6ff,#a58bff);
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.65);
+      --glass-border: rgba(255,255,255,0.06);
+      --blur: 10px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 500px at 10% 10%, rgba(165,139,255,0.06), transparent 6%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(139,230,255,0.04), transparent 6%),
+                  linear-gradient(180deg,var(--bg1),var(--bg2));
+      color:#eaf2ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+    }
+
+    header{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:24px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo {
+      width:56px;height:56px;border-radius:12px;
+      background: var(--accent);
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 20px rgba(101,70,255,0.12);
+      font-weight:700;color:#061026;font-size:20px;
+    }
+    h1{margin:0;font-size:22px;letter-spacing:0.2px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .search{
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      padding:10px 12px;
+      border-radius:10px;
+      color:inherit;
+      outline:none;
+      width:260px;
+      backdrop-filter: blur(var(--blur));
+    }
+    .filter{
+      background:transparent;border:1px solid var(--glass-border);
+      padding:8px 10px;border-radius:10px;color:var(--muted);
+      cursor:pointer;
+    }
+
+    /* grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+      gap:18px;
+      margin-top:20px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.04);
+      border-radius:14px;
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{ transform:translateY(-6px); box-shadow: 0 20px 40px rgba(6,12,28,0.45); }
+
+    .card .top{
+      display:flex;gap:12px;align-items:center;
+    }
+    .avatar{
+      width:64px;height:64px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:20px;color:#071026;
+      background:linear-gradient(135deg,#ffffff22,#ffffff11);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .name{font-weight:600;font-size:16px;margin:0}
+    .meta{font-size:12px;color:var(--muted);margin-top:4px}
+
+    .badges{margin-left:auto;display:flex;gap:6px;align-items:center}
+    .badge{
+      font-size:11px;padding:6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);
+      background:rgba(255,255,255,0.02);
+    }
+
+    .desc{font-size:13px;color:var(--muted);margin:12px 0 0 0}
+
+    .list{
+      margin-top:12px;padding:0 6px 6px 18px;font-size:13px;color:#e9f6ff;
+      line-height:1.4;
+    }
+    .list li{margin-bottom:8px}
+
+    .role{
+      display:inline-block;margin-top:10px;padding:6px 8px;border-radius:8px;font-size:12px;
+      background:linear-gradient(90deg,#ffffff05,#ffffff02);border:1px solid rgba(255,255,255,0.025);
+    }
+
+    footer{
+      margin-top:28px;color:var(--muted);font-size:13px;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+    }
+
+    /* small screens */
+    @media (max-width:520px){
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .controls{width:100%}
+      .search{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">GI</div>
+      <div>
+        <h1>Genshin Impact — Kelebihan Karakter</h1>
+        <p class="lead">Ringkasan singkat kelebihan (strengths) beberapa karakter populer — gunakan kotak pencarian untuk menemukan cepat.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" class="search" placeholder="Cari nama / elemen / role (contoh: 'Pyro', 'Support')" />
+      <select id="elementFilter" class="filter" title="Filter elemen">
+        <option value="">Semua Elemen</option>
+        <option>Pyro</option>
+        <option>Hydro</option>
+        <option>Cryo</option>
+        <option>Electro</option>
+        <option>Geo</option>
+        <option>Anemo</option>
+        <option>Dendro</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid" id="grid">
+      <!-- Card template items -->
+      <!-- Each card contains: data-name, data-element, data-role for filtering -->
+      <article class="card" data-name="Diluc" data-element="Pyro" data-role="DPS">
+        <div class="top">
+          <div class="avatar">D</div>
+          <div>
+            <div class="name">Diluc</div>
+            <div class="meta">Pyro • Claymore</div>
+            <div class="role">Main DPS / Burst DPS</div>
+          </div>
+          <div class="badges">
+            <div class="badge">High DPS</div>
+            <div class="badge">Sustain</div>
+          </div>
+        </div>
+        <p class="desc">Pemain DPS Pyro berorientasi damage tinggi dan konsisten.</p>
+        <ul class="list">
+          <li>Damage per hit sangat besar lewat serangan charged + burst.</li>
+          <li>Fast single-target damage, kuat melawan boss.</li>
+          <li>Mudah dipakai — skornya tinggi untuk raiding dan eksplorasi.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Venti" data-element="Anemo" data-role="Support">
+        <div class="top">
+          <div class="avatar">V</div>
+          <div>
+            <div class="name">Venti</div>
+            <div class="meta">Anemo • Bow</div>
+            <div class="role">Crowd Control / Support</div>
+          </div>
+          <div class="badges">
+            <div class="badge">CC</div>
+            <div class="badge">Exploration</div>
+          </div>
+        </div>
+        <p class="desc">Ukurannya: area control dan grouping musuh yang luar biasa.</p>
+        <ul class="list">
+          <li>Skill/Burst menumpuk musuh ke satu titik (ideal untuk AoE).</li>
+          <li>Mengurangi resistensi elemen melalui Swirl + Vacuum efek.</li>
+          <li>Ringan di tim: cocok untuk banyak komposisi elemen.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Hu Tao" data-element="Pyro" data-role="DPS">
+        <div class="top">
+          <div class="avatar">H</div>
+          <div>
+            <div class="name">Hu Tao</div>
+            <div class="meta">Pyro • Polearm</div>
+            <div class="role">Main DPS (Burst)</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Burst</div>
+            <div class="badge">Crit</div>
+          </div>
+        </div>
+        <p class="desc">DPS Pyro berbasis HP dan burst damage besar.</p>
+        <ul class="list">
+          <li>Burst memberikan damage eksponensial saat HP rendah (skill sinergis dengan kuota HP).</li>
+          <li>Sangat kuat di single-target dan boss.</li>
+          <li>Memerlukan heal/support atau shield untuk menjaga kestabilan HP.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Ganyu" data-element="Cryo" data-role="DPS">
+        <div class="top">
+          <div class="avatar">G</div>
+          <div>
+            <div class="name">Ganyu</div>
+            <div class="meta">Cryo • Bow</div>
+            <div class="role">Charged DPS / AoE</div>
+          </div>
+          <div class="badges">
+            <div class="badge">AoE</div>
+            <div class="badge">Ranged</div>
+          </div>
+        </div>
+        <p class="desc">Ranged DPS dengan charged shots yang mematikan dan AoE besar.</p>
+        <ul class="list">
+          <li>Charged shots (Frostflake) memberikan AoE Cryo yang sangat kuat.</li>
+          <li>Bagus untuk melt/freeze rotation.</li>
+          <li>Stabil di banyak konten, mudah dimainkan.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Zhongli" data-element="Geo" data-role="Support">
+        <div class="top">
+          <div class="avatar">Z</div>
+          <div>
+            <div class="name">Zhongli</div>
+            <div class="meta">Geo • Polearm</div>
+            <div class="role">Shield / Support</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Shield</div>
+            <div class="badge">Utility</div>
+          </div>
+        </div>
+        <p class="desc">Shield kuat, debuff resist, dan CC berbasis Geo.</p>
+        <ul class="list">
+          <li>Shield sangat tebal dan mudah menjaga DPS tetap hidup.</li>
+          <li>Skill/Burst dapat menurunkan resist musuh lewat petrify (pasif/effect).</li>
+          <li>Sangat berharga di konten yang butuh bertahan lama.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Kazuha" data-element="Anemo" data-role="Support">
+        <div class="top">
+          <div class="avatar">K</div>
+          <div>
+            <div class="name">Kazuha</div>
+            <div class="meta">Anemo • Sword</div>
+            <div class="role">Elemental Support / Buff</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Buff</div>
+            <div class="badge">Swirl</div>
+          </div>
+        </div>
+        <p class="desc">Menyebarkan elemen, buff DMG elemental, dan mobilitas tim.</p>
+        <ul class="list">
+          <li>Meningkatkan damage elemental tim via elemental mastery/EM buff.</li>
+          <li>Cocok untuk tim reaction-heavy (Melt/Vaporize/Freeze).</li>
+          <li>Kombinasi crowd-control ringan dan utility eksplorasi.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Nahida" data-element="Dendro" data-role="Support">
+        <div class="top">
+          <div class="avatar">N</div>
+          <div>
+            <div class="name">Nahida</div>
+            <div class="meta">Dendro • Catalyst</div>
+            <div class="role">Support / Reaction Enabler</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Dendro</div>
+            <div class="badge">Reaction</div>
+          </div>
+        </div>
+        <p class="desc">Mengaktifkan reaksi Dendro dan memberikan buff/EM untuk tim.</p>
+        <ul class="list">
+          <li>Enabler reaksi (Burgeon / Quicken / Hyperbloom) dengan area kemampuan.</li>
+          <li>Meningkatkan damage tim lewat peningkatan EM dan skill utility.</li>
+          <li>Bagus untuk komposisi yang mengandalkan Dendro reactions.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Raiden Shogun" data-element="Electro" data-role="Support">
+        <div class="top">
+          <div class="avatar">R</div>
+          <div>
+            <div class="name">Raiden Shogun</div>
+            <div class="meta">Electro • Polearm</div>
+            <div class="role">Battery / Sub-DPS</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Battery</div>
+            <div class="badge">Burst</div>
+          </div>
+        </div>
+        <p class="desc">Mengisi energi tim dan memberikan sub-DPS lewat burst konsisten.</p>
+        <ul class="list">
+          <li>Utility battery untuk tim yang butuh energi cepat.</li>
+          <li>Burst dan skill memberikan damage Electro stabil dan meningkatkan burst tim.</li>
+          <li>Sangat cocok di komposisi yang mengandalkan burst utama.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Xiao" data-element="Anemo" data-role="DPS">
+        <div class="top">
+          <div class="avatar">X</div>
+          <div>
+            <div class="name">Xiao</div>
+            <div class="meta">Anemo • Polearm</div>
+            <div class="role">Aerial DPS</div>
+          </div>
+          <div class="badges">
+            <div class="badge">High Mobility</div>
+            <div class="badge">Sustained DPS</div>
+          </div>
+        </div>
+        <p class="desc">DPS yang mengandalkan plunge attack dan burst untuk sustained damage.</p>
+        <ul class="list">
+          <li>Burst meningkatkan plunge attack DMG signifikan (ideal untuk single-target dan mob grouping).</li>
+          <li>Perlu heal atau shielder karena burst mengorbankan HP pengguna.</li>
+          <li>Mudah memaksimalkan dengan rotation yang tepat dan platform uptime.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Bennett" data-element="Pyro" data-role="Support">
+        <div class="top">
+          <div class="avatar">B</div>
+          <div>
+            <div class="name">Bennett</div>
+            <div class="meta">Pyro • Sword</div>
+            <div class="role">Healer / Buffer</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Healer</div>
+            <div class="badge">Buffer</div>
+          </div>
+        </div>
+        <p class="desc">Sangat serbaguna: healing, damage buff, dan Pyro resonance.</p>
+        <ul class="list">
+          <li>Burst memberi healing + attack buff besar bagi karakter di dalam area.</li>
+          <li>Termasuk karakter support terbaik untuk banyak tim karena fleksibilitasnya.</li>
+          <li>Sederhana namun sangat efektif di konten apa pun.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Mona" data-element="Hydro" data-role="Support">
+        <div class="top">
+          <div class="avatar">M</div>
+          <div>
+            <div class="name">Mona</div>
+            <div class="meta">Hydro • Catalyst</div>
+            <div class="role">Burst Support / Enabler</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Burst</div>
+            <div class="badge">Setup</div>
+          </div>
+        </div>
+        <p class="desc">Excellent for burst setups and increasing single-target damage via illusion.</p>
+        <ul class="list">
+          <li>Bubble / Illusion (Burst) meningkatkan damage musuh yang terkena—ideal untuk burst DPS tim.</li>
+          <li>Bisa mengatur waktu damage untuk serangan burst sinergis.</li>
+        </ul>
+      </article>
+
+      <article class="card" data-name="Keqing" data-element="Electro" data-role="DPS">
+        <div class="top">
+          <div class="avatar">KQ</div>
+          <div>
+            <div class="name">Keqing</div>
+            <div class="meta">Electro • Sword</div>
+            <div class="role">Swift DPS</div>
+          </div>
+          <div class="badges">
+            <div class="badge">Fast</div>
+            <div class="badge">Slash</div>
+          </div>
+        </div>
+        <p class="desc">DPS cepat dengan mobilitas tinggi dan consistent Electro damage.</p>
+        <ul class="list">
+          <li>Playstyle berbasis rapid attacks / teleport (skill) untuk positioning cepat.</li>
+          <li>Cocok untuk pemain yang suka mekanik cepat dan nimble.</li>
+        </ul>
+      </article>
+
+      <!-- Tambahkan card baru di sini jika ingin menambah karakter -->
+    </section>
+  </main>
+
+  <footer>
+    <div>Tip: tekan <strong>Ctrl/Cmd + F</strong> untuk mencari cepat di halaman.</div>
+    <div>Template dibuat untuk referensi — sesuaikan sesuai gaya tim dan gear.</div>
+  </footer>
+
+  <script>
+    // Simple search + element filter
+    const searchInput = document.getElementById('search');
+    const elementFilter = document.getElementById('elementFilter');
+    const grid = document.getElementById('grid');
+    const cards = Array.from(grid.querySelectorAll('.card'));
+
+    function normalize(s){ return s.toLowerCase(); }
+
+    function refresh() {
+      const q = normalize(searchInput.value.trim());
+      const elem = elementFilter.value.trim().toLowerCase();
+
+      cards.forEach(card => {
+        const name = normalize(card.dataset.name || '');
+        const element = normalize(card.dataset.element || '');
+        const role = normalize(card.dataset.role || '');
+        let visible = true;
+
+        if (q) {
+          // match against name, element, role, and text inside the card
+          const content = normalize(card.textContent || '');
+          if (!(name.includes(q) || element.includes(q) || role.includes(q) || content.includes(q))) visible = false;
+        }
+
+        if (elem) {
+          if (element !== elem) visible = false;
+        }
+
+        card.style.display = visible ? '' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', refresh);
+    elementFilter.addEventListener('change', refresh);
+
+    // Optional: quick keyboard focus (press / to search)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
